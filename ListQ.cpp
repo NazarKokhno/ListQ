@@ -18,6 +18,20 @@ class ListQ
 public:
     ListQ() {};
 
+    ~ListQ()
+    {
+        NodeQ* current = head;
+
+        while (current != nullptr)
+        {
+            NodeQ* nextNode = current->next;
+            delete current;
+            current = nextNode;
+        }
+
+        head = tail = nullptr;
+    }
+
     void addToTail(int value)
     {
         NodeQ* newNode = new NodeQ;
@@ -49,7 +63,7 @@ public:
     }
 
 
-    int getLength()
+    int getLength() const
     {
         NodeQ* currentNode = head;
         int length = 0;
